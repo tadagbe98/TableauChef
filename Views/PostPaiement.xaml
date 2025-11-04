@@ -1,0 +1,126 @@
+﻿<Window x:Class="TableauChef.Views.PostPaiement"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Paiement Réussi"
+        Height="250" Width="600"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.Resources>
+        <!-- Effet d'ombre -->
+        <DropShadowEffect x:Key="DefaultShadowEffect"
+                          Color="Black"
+                          Direction="270"
+                          ShadowDepth="5"
+                          Opacity="0.1"
+                          BlurRadius="10"/>
+
+        <!-- Style des boutons d'action -->
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#1A233A"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F8F8F8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#EAEAEA"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="White"
+            CornerRadius="10"
+            Padding="30"
+            BorderBrush="#DDDDDD"
+            BorderThickness="1"
+            Effect="{StaticResource DefaultShadowEffect}">
+
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <!-- En-tête -->
+            <Grid Margin="0,0,0,20">
+                <TextBlock Text="✅ Paiement Réussi"
+                           FontSize="20" FontWeight="Bold"
+                           Foreground="#1A233A"
+                           HorizontalAlignment="Center"/>
+                <Button Content="✕"
+                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Background="Transparent" BorderThickness="0"
+                        FontSize="18" Foreground="Gray"
+                        Padding="0"
+                        Click="CloseButton_Click"/>
+            </Grid>
+
+            <!-- Montant payé -->
+            <TextBlock x:Name="MontantTexte"
+                       Text="Montant payé : 0 XOF"
+                       FontSize="16"
+                       Foreground="#007ACC"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,10"/>
+
+            <TextBlock Text="Que souhaitez-vous faire maintenant ?"
+                       FontSize="14" Foreground="Gray"
+                       HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+            <!-- Boutons actions -->
+            <Grid Width="500">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Style="{StaticResource ActionButtonStyle}"
+                        Background="#1A233A" Foreground="White"
+                        Click="PrintRecuClient_Click">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="🖨" FontSize="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Reçu Client"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Grid.Column="2" Style="{StaticResource ActionButtonStyle}"
+                        Click="PrintTicketCuisine_Click">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="🧁" FontSize="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Ticket Cuisine"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Grid.Column="4" Style="{StaticResource ActionButtonStyle}"
+                        Click="NouvelleCommande_Click">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock Text="➕" FontSize="18" Margin="0,0,8,0"/>
+                        <TextBlock Text="Nouvelle Commande"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </StackPanel>
+    </Border>
+</Window>

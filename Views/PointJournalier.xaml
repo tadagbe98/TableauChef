@@ -1,0 +1,190 @@
+﻿<UserControl x:Class="TableauChef.Views.PointJournalier"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:sys="clr-namespace:System;assembly=mscorlib"
+             mc:Ignorable="d"
+             d:DesignHeight="1080" d:DesignWidth="1920">
+
+    <Grid Background="#F8F8F8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Titre principal -->
+        <TextBlock Grid.Row="0" 
+                   Text="Gestion de Caisse et Point Journalier"
+                   FontSize="24" FontWeight="Bold" 
+                   Margin="100,25,0,25"
+                   HorizontalAlignment="Left"
+                   Foreground="#333333"/>
+
+        <StackPanel Grid.Row="1" Margin="100,0,100,20">
+
+            <!-- Bloc ouverture de caisse -->
+            <Border Background="White" 
+                    BorderBrush="#DDDDDD" 
+                    BorderThickness="1"
+                    CornerRadius="8" 
+                    Padding="30"
+                    Margin="0,0,0,30">
+                <StackPanel>
+
+                    <TextBlock Text="Ouvrir la Caisse" 
+                               FontSize="20" FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               Foreground="#333333"/>
+
+                    <TextBlock Text="Commencez la journée en enregistrant votre fonds de caisse initial." 
+                               FontSize="14" Foreground="Gray" Margin="0,0,0,20"/>
+
+                    <!-- Bloc caissier -->
+                    <StackPanel Orientation="Vertical" Margin="0,10,0,15">
+                        <TextBlock Text="Caissier" 
+                                   FontWeight="SemiBold" 
+                                   Margin="0,0,0,5"
+                                   Foreground="#333333"/>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Dryo" FontSize="16" VerticalAlignment="Center"/>
+                            <Border CornerRadius="10" Padding="8,2" 
+                                    Background="#E0F7FA" BorderBrush="#B2EBF2" BorderThickness="1"
+                                    Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="Admin" 
+                                           FontSize="12" 
+                                           FontWeight="Medium" 
+                                           Foreground="#00BCD4"/>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Bloc fonds initial -->
+                    <StackPanel Orientation="Vertical" Margin="0,15,0,30">
+                        <TextBlock Text="Fonds de Caisse Initial (XOF)" 
+                                   FontWeight="SemiBold" 
+                                   Margin="0,0,0,5"
+                                   Foreground="#333333"/>
+
+                        <!-- TextBox avec placeholder intégré sans converter -->
+                        <Grid>
+                            <TextBox x:Name="FondsTextBox"
+                                     Text="{Binding FondsInitial, UpdateSourceTrigger=PropertyChanged}"
+                                     Padding="10"
+                                     FontSize="14"
+                                     BorderBrush="#CCCCCC"
+                                     BorderThickness="1"
+                                     Height="40"
+                                     VerticalContentAlignment="Center"/>
+                            <TextBlock Text="Entrer le montant"
+                                       Margin="15,0,0,0"
+                                       VerticalAlignment="Center"
+                                       Foreground="Gray"
+                                       IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, ElementName=FondsTextBox}" Value="">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Text, ElementName=FondsTextBox}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Text, ElementName=FondsTextBox}" Value="{x:Static sys:String.Empty}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Text, ElementName=FondsTextBox}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Text, ElementName=FondsTextBox}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Text, ElementName=FondsTextBox}" Value="{x:Static sys:String.Empty}">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Text, ElementName=FondsTextBox}" Value="">
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Text.Length, ElementName=FondsTextBox}">
+                                                <DataTrigger.Value>
+                                                    <sys:Int32>0</sys:Int32>
+                                                </DataTrigger.Value>
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Text, ElementName=FondsTextBox}">
+                                                <DataTrigger.Value>
+                                                    <sys:String>nonvide</sys:String>
+                                                </DataTrigger.Value>
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </StackPanel>
+
+                    <Button Content="Ouvrir la Caisse"
+                            Command="{Binding OuvrirCaisseCommand}"
+                            Background="#1A233A" Foreground="White" 
+                            Padding="15,10" 
+                            FontSize="16"
+                            Cursor="Hand"
+                            HorizontalAlignment="Stretch"
+                            Height="50"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Bloc historique -->
+            <Border Background="White" 
+                    BorderBrush="#DDDDDD" 
+                    BorderThickness="1"
+                    CornerRadius="8" 
+                    Padding="30">
+                <StackPanel>
+                    <TextBlock Text="Historique des Journaux" 
+                               FontSize="20" FontWeight="SemiBold" 
+                               Margin="0,0,0,5"
+                               Foreground="#333333"/>
+
+                    <TextBlock Text="Consultez les clôtures de caisse des jours précédents." 
+                               FontSize="14" Foreground="Gray" Margin="0,0,0,20"/>
+
+                    <Grid Background="White" Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Date &amp; Heure" FontWeight="SemiBold" Foreground="#666666" Padding="0,5"/>
+                        <TextBlock Grid.Column="1" Text="Ventes Totales" FontWeight="SemiBold" Foreground="#666666" Padding="0,5"/>
+                        <TextBlock Grid.Column="2" Text="Fonds Initial" FontWeight="SemiBold" Foreground="#666666" Padding="0,5"/>
+                        <TextBlock Grid.Column="3" Text="Écart de Caisse" FontWeight="SemiBold" Foreground="#666666" Padding="0,5"/>
+                        <TextBlock Grid.Column="4" Text="Fermé par" FontWeight="SemiBold" Foreground="#666666" Padding="0,5"/>
+                    </Grid>
+                    <Border Height="1" Background="#EEEEEE" Margin="0,-20,0,20"/>
+
+                    <!-- Message "Aucun journal trouvé" sans converter -->
+                    <TextBlock Text="Aucun journal trouvé." 
+                               Foreground="Gray" 
+                               HorizontalAlignment="Center" 
+                               Margin="0,50,0,50">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Journaux.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,158 @@
+﻿<Window x:Class="TableauChef.Views.AjoutProduitWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TableauChef.Views"
+        mc:Ignorable="d"
+        Title="AjoutProduitWindow" Height="450" Width="800">
+    <Border 
+    Background="White" 
+    CornerRadius="8" 
+    Padding="20"
+    Width="450" 
+    Height="480"
+    BorderBrush="#CCCCCC"
+    BorderThickness="1">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="5"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ======== HEADER ======== -->
+            <Grid Grid.Row="0">
+                <TextBlock 
+                Text="Ajouter un Nouveau Produit" 
+                FontSize="18" 
+                FontWeight="SemiBold" 
+                VerticalAlignment="Center"
+                HorizontalAlignment="Left"/>
+
+                <Button 
+                Content="✕" 
+                Width="30" Height="30"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Margin="0,0,-10,0"
+                Background="Transparent"
+                BorderBrush="{x:Null}"
+                Foreground="#444"
+                Cursor="Hand"/>
+            </Grid>
+
+            <!-- Séparateur -->
+            <Rectangle Grid.Row="1" Height="1" Fill="#EEEEEE" Margin="0,5,0,5"/>
+
+            <!-- ======== CONTENU PRINCIPAL ======== -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="0,10,0,0">
+
+                    <!-- Nom -->
+                    <TextBlock Text="Nom" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox 
+                    x:Name="TextBoxNom"
+                    Padding="5" 
+                    Height="35" 
+                    Margin="0,0,0,15"
+                    Text="Pizza Margherita"/>
+
+                    <!-- Catégorie -->
+                    <TextBlock Text="Catégorie" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <ComboBox 
+                    x:Name="ComboBoxCategorie"
+                    Padding="5" 
+                    Height="35" 
+                    Margin="0,0,0,15"
+                    SelectedIndex="0">
+                        <ComboBoxItem Content="Sélectionnez une catégorie"/>
+                        <ComboBoxItem Content="Plats Principaux"/>
+                        <ComboBoxItem Content="Desserts"/>
+                    </ComboBox>
+
+                    <!-- Prix -->
+                    <TextBlock Text="Prix (XOF)" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox 
+                    x:Name="TextBoxPrix"
+                    Padding="5" 
+                    Height="35" 
+                    Margin="0,0,0,15"
+                    Text="12.99"/>
+
+                    <!-- Stock -->
+                    <TextBlock Text="Stock" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox 
+                    x:Name="TextBoxStock"
+                    Padding="5" 
+                    Height="35" 
+                    Margin="0,0,0,15"
+                    Text="50"/>
+
+                    <!-- Notes -->
+                    <TextBlock Text="Notes de Recette" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <TextBox 
+                    x:Name="TextBoxNotes"
+                    Padding="5" 
+                    Height="80" 
+                    Margin="0,0,0,15"
+                    AcceptsReturn="True" 
+                    TextWrapping="Wrap"
+                    VerticalScrollBarVisibility="Auto"
+                    Text="Détails de la recette, ingrédients, etc."/>
+
+                    <!-- Image -->
+                    <TextBlock Text="Image" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                    <Grid Margin="0,0,0,15">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Button 
+                        Content="Choisir un fichier" 
+                        Grid.Column="0" 
+                        Background="#F5F5F5"
+                        BorderBrush="#CCCCCC" 
+                        Foreground="Black"
+                        Height="30"
+                        Padding="10,0"
+                        Cursor="Hand"/>
+
+                        <TextBlock 
+                        Text="Aucun fichier choisi" 
+                        Grid.Column="1" 
+                        VerticalAlignment="Center" 
+                        Margin="10,0,0,0" 
+                        Foreground="#666666"/>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ======== BOUTON ENREGISTRER ======== -->
+            <Button 
+            x:Name="ButtonEnregistrer"
+            Grid.Row="3" 
+            Content="Enregistrer" 
+            Height="40" 
+            Width="120"
+            HorizontalAlignment="Right"
+            Margin="0,10,0,0"
+            Background="#007ACC" 
+            Foreground="White" 
+            FontWeight="SemiBold"
+            BorderBrush="{x:Null}"
+            Cursor="Hand">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="4"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+        </Grid>
+    </Border>
+
+</Window>
